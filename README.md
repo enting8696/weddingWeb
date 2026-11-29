@@ -39,6 +39,9 @@ python merge.py
 | 設定 | 說明 |
 |---|---|
 | `TITLE` / `DESCRIPTION` | 分享到 LINE、FB 時的標題與說明文字 |
-| `IMAGE_URL` | 分享縮圖網址（postimg 直接連結） |
+| `PHOTO_URL` / `PETS_URL` | 新人背景照片 / 寵物照片網址（postimg 直接連結） |
+| `IMAGE_URL` | 分享縮圖網址（預設同新人照片） |
 | `PHOTO_POS_X` / `PHOTO_POS_X_WIDE` | 背景照片左右位置（手機 / 電腦），數字越小人物越往右 |
 | `THANKS_COME` / `THANKS_NOT` | 送出回函後的感謝文字（有出席 / 不克出席） |
+| `REPLY_BY` | 回覆期限文字 |
+| `PETS_TEXT` | 寵物備註文字 |
