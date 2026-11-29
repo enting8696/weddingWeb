@@ -17,8 +17,8 @@ PETS_URL    = "https://i.postimg.cc/nhSmF8vN/pets.jpg"    # 寵物照片（posti
 IMAGE_URL   = PHOTO_URL   # 分享縮圖
 PHOTO_POS_X      = "38%"   # 背景照片位置（手機）：數字越小人物越往右，50% = 置中
 PHOTO_POS_X_WIDE = "40%"   # 背景照片位置（直立或接近方形的螢幕）
-PHOTO_ZOOM_WIDE  = "114%"  # 電腦寬螢幕：照片稍微放大，才有空間讓人物往右（100% = 不放大）
-PHOTO_POS_WIDE   = "0% 30%" # 電腦寬螢幕位置：左右 0% = 人物最右；上下 30% 避免頭被導覽列擋到
+PHOTO_SHIFT_WIDE = "7vw"   # 電腦寬螢幕：照片不放大，整張往右移讓人物置中（數字越大越往右），左側空出的部分用同張照片霧化補滿
+PHOTO_POS_Y_WIDE = "25%"   # 電腦寬螢幕上下位置：25% 避免頭被導覽列擋到
 THANKS_COME = "期待與您在婚禮相見 ♡"          # 人數 > 0
 THANKS_NOT  = "謝謝您的祝福，我們會想念您的 ♡"   # 人數 = 0
 REPLY_BY    = "本週"   # 回覆期限（出席回函上方）
@@ -111,7 +111,11 @@ tpl = re.sub(r'/\* photo-pos \*/.*?/\* /photo-pos \*/\n?', '', tpl, flags=re.S)
 css = ("/* photo-pos */"
        f".bg-sharp,.bg-blur{{background-position:{PHOTO_POS_X} center!important}}"
        f"@media (min-aspect-ratio:1/1){{.bg-sharp,.bg-blur{{background-position:{PHOTO_POS_X_WIDE} center!important}}}}"
-       f"@media (min-aspect-ratio:3/2) and (max-aspect-ratio:2/1){{.bg-sharp,.bg-blur{{background-size:{PHOTO_ZOOM_WIDE} auto!important;background-position:{PHOTO_POS_WIDE}!important}}}}"
+       "@media (min-aspect-ratio:3/2) and (max-aspect-ratio:2/1){"
+       f'.bg-layer::before{{content:"";position:absolute;inset:-40px;background:url("{PHOTO_URL}") 0 {PHOTO_POS_Y_WIDE}/100% auto no-repeat;filter:blur(18px)}}'
+       f".bg-sharp,.bg-blur{{background-size:100% auto!important;background-position:{PHOTO_SHIFT_WIDE} {PHOTO_POS_Y_WIDE}!important}}"
+       f".bg-sharp{{-webkit-mask-image:linear-gradient(to right,transparent {PHOTO_SHIFT_WIDE},#000 calc({PHOTO_SHIFT_WIDE} + 160px));mask-image:linear-gradient(to right,transparent {PHOTO_SHIFT_WIDE},#000 calc({PHOTO_SHIFT_WIDE} + 160px))}}"
+       "}"
        "/* /photo-pos */\n")
 k = tpl.find('</style>', tpl.find('.photo{background-image:url('))
 assert k > 0, "找不到背景照片樣式"
