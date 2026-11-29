@@ -111,7 +111,7 @@ tpl = re.sub(r'/\* photo-pos \*/.*?/\* /photo-pos \*/\n?', '', tpl, flags=re.S)
 css = ("/* photo-pos */"
        f".bg-sharp,.bg-blur{{background-position:{PHOTO_POS_X} center!important}}"
        f"@media (min-aspect-ratio:1/1){{.bg-sharp,.bg-blur{{background-position:{PHOTO_POS_X_WIDE} center!important}}}}"
-       "@media (min-aspect-ratio:3/2) and (max-aspect-ratio:2/1){"
+       "@media (min-aspect-ratio:3/2){"
        f'.bg-layer::before{{content:"";position:absolute;inset:-40px;background:url("{PHOTO_URL}") 0 {PHOTO_POS_Y_WIDE}/100% auto no-repeat;filter:blur(18px)}}'
        f".bg-sharp,.bg-blur{{background-size:100% auto!important;background-position:{PHOTO_SHIFT_WIDE} {PHOTO_POS_Y_WIDE}!important}}"
        f".bg-sharp{{-webkit-mask-image:linear-gradient(to right,transparent {PHOTO_SHIFT_WIDE},#000 calc({PHOTO_SHIFT_WIDE} + 160px));mask-image:linear-gradient(to right,transparent {PHOTO_SHIFT_WIDE},#000 calc({PHOTO_SHIFT_WIDE} + 160px))}}"
